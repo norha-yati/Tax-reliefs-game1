@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malaysian Tax Relief Quiz 2025</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@700;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .heading-font { font-family: 'Fraunces', serif; }
+        .option-btn { transition: all 0.2s; }
+        .option-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .option-btn.correct { background: #059669 !important; color: white !important; border-color: #059669 !important; }
+        .option-btn.wrong { background: #dc2626 !important; color: white !important; border-color: #dc2626 !important; }
+        .progress-fill { transition: width 0.4s ease; }
+        .fade-in { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen">
+  <!-- Start Screen -->
+  <div id="start-screen" class="min-h-screen flex flex-col">
+   <div class="relative w-full h-64 sm:h-80 overflow-hidden">
+    <img data-template-id="hero-img" class="canva-image w-full h-full object-cover" loading="lazy">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/70"></div>
+    <div class="absolute inset-0 flex items-center justify-center text-center px-4">
+     <div>
+      <h1 data-template-id="hero-title" class="canva-text heading-font text-white drop-shadow-lg"></h1>
+      <p data-template-id="hero-subtitle" class="canva-text text-white/90 mt-2"></p>
+     </div>
+    </div>
+   </div>
+   <main class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+    <p data-template-id="start-desc" class="canva-text max-w-md"></p><button data-template-id="start-btn" class="canva-button mt-6 px-8 py-3 rounded-full font-bold text-lg" onclick="startQuiz()"></button>
+   </main>
+  </div><!-- Quiz Screen -->
+  <div id="quiz-screen" class="hidden min-h-screen flex flex-col p-4 sm:p-8">
+   <header class="max-w-2xl mx-auto w-full mb-6">
+    <div class="flex justify-between items-center mb-2">
+     <span id="q-counter" class="text-sm font-medium opacity-70">Question 1/10</span> <span id="score-display" class="text-sm font-bold">Score: 0</span>
+    </div>
+    <div class="w-full h-2 rounded-full bg-gray-200 overflow-hidden">
+     <div id="progress-bar" class="progress-fill h-full rounded-full bg-emerald-500" style="width:10%"></div>
+    </div>
+   </header>
+   <section class="flex-1 flex flex-col items-center justify-center max-w-2xl mx-auto w-full fade-in" id="question-area">
+    <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-center mb-8"></h2>
+    <div id="options-container" class="w-full grid gap-3"></div><button id="next-btn" class="hidden mt-8 px-6 py-2.5 rounded-full font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition" onclick="nextQuestion()">Next →</button>
+   </section>
+  </div><!-- Result Screen -->
+  <div id="result-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-6 text-center">
+   <div class="fade-in">
+    <div id="result-emoji" class="text-6xl mb-4"></div>
+    <h2 data-template-id="result-title" class="canva-text heading-font"></h2>
+    <p id="result-score" class="text-2xl font-bold mt-3"></p>
+    <p id="result-msg" class="mt-2 opacity-70 max-w-sm mx-auto"></p><button data-template-id="restart-btn" class="canva-button mt-8 px-8 py-3 rounded-full font-bold" onclick="restartQuiz()"></button>
+   </div>
+  </div>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+        const questions = [
+            { q: "What is the individual tax relief limit for medical expenses for parents under Budget 2025?", options: ["RM5,000","RM8,000","RM10,000","RM3,000"], answer: 1 },
+            { q: "What is the maximum lifestyle relief (books, gadgets, internet) for YA 2025?", options: ["RM2,000","RM2,500","RM3,000","RM5,000"], answer: 1 },
+            { q: "How much is the automatic individual relief for resident taxpayers?", options: ["RM5,000","RM9,000","RM10,000","RM12,000"], answer: 1 },
+            { q: "Life insurance premium relief is capped at?", options: ["RM2,000","RM3,000","RM5,000","RM7,000"], answer: 1 },
+            { q: "What is the relief limit for SSPN (education savings) deposits?", options: ["RM6,000","RM8,000","RM10,000","RM12,000"], answer: 1 },
+            { q: "How much relief is available for disabled individual (self)?", options: ["RM5,000","RM6,000","RM7,000","RM9,000"], answer: 2 },
+            { q: "What is the maximum relief for fees paid for upskilling/reskilling courses?", options: ["RM1,000","RM2,000","RM5,000","RM7,000"], answer: 1 },
+            { q: "Life insurance premium relief is capped at?", options: ["RM2,000","RM3,000","RM5,000","RM7,000"], answer: 1 },
+            { q: "What is the child relief for each unmarried child under 18?", options: ["RM2,000","RM4,000","RM6,000","RM8,000"], answer: 0 },
+            { q: "EV charging facility relief introduced in Budget 2025 allows up to?", options: ["RM1,500","RM2,500","RM5,000","RM3,000"], answer: 1 }
+        ];
+
+        let current = 0, score = 0, answered = false;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            current = 0; score = 0; answered = false;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const qa = questions[current];
+            document.getElementById('q-counter').textContent = `Question ${current+1}/${questions.length}`;
+            document.getElementById('score-display').textContent = `Score: ${score}`;
+            document.getElementById('progress-bar').style.width = `${((current+1)/questions.length)*100}%`;
+            document.getElementById('question-text').textContent = qa.q;
+            document.getElementById('next-btn').classList.add('hidden');
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            qa.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left px-5 py-4 rounded-xl border-2 border-gray-200 bg-white font-medium hover:border-emerald-400';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(i, btn);
+                container.appendChild(btn);
+            });
+            document.getElementById('question-area').classList.add('fade-in');
+            setTimeout(() => document.getElementById('question-area').classList.remove('fade-in'), 300);
+        }
+
+        function selectAnswer(idx, btn) {
+            if (answered) return;
+            answered = true;
+            const correct = questions[current].answer;
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => b.disabled = true);
+            btns[correct].classList.add('correct');
+            if (idx === correct) { score++; }
+            else { btn.classList.add('wrong'); }
+            document.getElementById('score-display').textContent = `Score: ${score}`;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            current++;
+            if (current >= questions.length) showResult();
+            else showQuestion();
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            const pct = Math.round((score/questions.length)*100);
+            document.getElementById('result-score').textContent = `${score}/${questions.length} (${pct}%)`;
+            const emoji = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '📚';
+            const msg = pct >= 80 ? 'Tax pro! You know your reliefs well.' : pct >= 50 ? 'Not bad! Review a few more reliefs.' : 'Keep learning — tax knowledge saves money!';
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-msg').textContent = msg;
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        lucide.createIcons();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a11b712660851a53',t:'MTc4MjQ2ODgzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
